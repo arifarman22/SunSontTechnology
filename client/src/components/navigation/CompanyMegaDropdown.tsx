@@ -1,45 +1,14 @@
 import { Link } from "wouter";
-import { ArrowRight, Users, Target, Briefcase, Award, Globe, TrendingUp } from "lucide-react";
+import { ArrowRight, Users, Target, Briefcase, Award, Globe, TrendingUp, type LucideIcon } from "lucide-react";
+import { companyLinks, companyImageKey } from "@/data/megaMenuData";
+import { useMegaMenuImages } from "@/hooks/useMegaMenuImages";
 
 interface CompanyMegaDropdownProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-const companyLinks = [
-  {
-    id: "about",
-    name: "About Us",
-    description: "The company enhances comprehensive competitiveness through continuous technological innovation and new product R&D. Our encryption keyboard based on cryptography has been widely used worldwide.",
-    icon: Users,
-    link: "/about",
-    image: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=400&h=300&fit=crop"
-  },
-  {
-    id: "leadership",
-    name: "Leadership",
-    description: "Flat management solves disadvantages of hierarchical structures, accelerates information flow, and improves decision-making efficiency.",
-    icon: Target,
-    link: "/about",
-    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=300&fit=crop"
-  },
-  {
-    id: "history",
-    name: "History",
-    description: "From 2003 to 2008, established in High-tech Software Park, Shenzhen. Starting from financial encryption, we entered banking self-service and became a strategic partner of ICBC.",
-    icon: Award,
-    link: "/about",
-    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=400&h=300&fit=crop"
-  },
-  {
-    id: "culture",
-    name: "Culture",
-    description: "Corporate Culture: New Sunson Chinese Dream. Our growth is as prosperous as the sun—enthusiasm like a flame, and independent innovation like the sun, producing light and heat by itself.",
-    icon: Briefcase,
-    link: "/about",
-    image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=400&h=300&fit=crop"
-  }
-];
+const iconMap: Record<string, LucideIcon> = { Users, Target, Award, Briefcase };
 
 const stats = [
   { icon: Award, value: "25+", label: "Years Experience" },
@@ -49,6 +18,7 @@ const stats = [
 ];
 
 export default function CompanyMegaDropdown({ isOpen, onClose }: CompanyMegaDropdownProps) {
+  const imageOverrides = useMegaMenuImages();
   if (!isOpen) return null;
 
   return (
@@ -63,13 +33,13 @@ export default function CompanyMegaDropdown({ isOpen, onClose }: CompanyMegaDrop
           
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {companyLinks.map((item) => {
-              const Icon = item.icon;
+              const Icon = iconMap[item.icon] || Users;
               return (
                 <Link key={item.id} href={item.link} onClick={onClose}>
                   <article className="group bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-xl hover:border-[#049fd9] transition-all duration-300 h-full cursor-pointer">
                     <div className="relative h-40 overflow-hidden bg-gray-100">
                       <img
-                        src={item.image}
+                        src={imageOverrides[companyImageKey(item.id)] || item.image}
                         alt={item.name}
                         className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                         loading="lazy"

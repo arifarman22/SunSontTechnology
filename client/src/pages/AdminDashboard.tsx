@@ -5,6 +5,7 @@ import ProductsManager, { subcategories } from '@/components/admin/ProductsManag
 import SolutionsManager from '@/components/admin/SolutionsManager';
 import NewsManager from '@/components/admin/NewsManager';
 import HeroSlidesManager from '@/components/admin/HeroSlidesManager';
+import MegaMenuManager from '@/components/admin/MegaMenuManager';
 import { 
   Package, 
   Lightbulb, 
@@ -36,7 +37,8 @@ import {
   CreditCard,
   Train,
   CheckCircle2,
-  Sparkles
+  Sparkles,
+  PanelTop
 } from 'lucide-react';
 import logoImage from '@/images/logomain.png';
 
@@ -48,6 +50,7 @@ const navItems = [
   { id: 'solutions', label: 'Solutions', icon: Lightbulb },
   { id: 'news', label: 'News', icon: Newspaper },
   { id: 'hero', label: 'Hero Slides', icon: Image },
+  { id: 'megamenu', label: 'Mega Menu Images', icon: PanelTop },
 ];
 
 export default function AdminDashboard() {
@@ -840,6 +843,7 @@ export default function AdminDashboard() {
           {activeTab === 'solutions' && <SolutionsManager />}
           {activeTab === 'news' && <NewsManager />}
           {activeTab === 'hero' && <HeroSlidesManager />}
+          {activeTab === 'megamenu' && <MegaMenuManager />}
         </main>
       </div>
     </div>

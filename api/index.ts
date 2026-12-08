@@ -49,6 +49,7 @@ async function ensureTablesExist() {
   await sql`CREATE TABLE IF NOT EXISTS news_posts (id TEXT PRIMARY KEY DEFAULT gen_random_uuid()::text, title TEXT NOT NULL, content TEXT NOT NULL, image TEXT NOT NULL, images JSONB DEFAULT '[]', date VARCHAR(50) NOT NULL, author VARCHAR(255) NOT NULL)`;
   try { await sql`ALTER TABLE news_posts ADD COLUMN IF NOT EXISTS images JSONB DEFAULT '[]'`; } catch (e) {}
   await sql`CREATE TABLE IF NOT EXISTS company_info (id TEXT PRIMARY KEY DEFAULT gen_random_uuid()::text, about TEXT, mission TEXT, vision TEXT, values JSONB DEFAULT '[]', stats JSONB DEFAULT '{}')`;
+  await sql`CREATE TABLE IF NOT EXISTS mega_menu_images (key TEXT PRIMARY KEY, image TEXT NOT NULL)`;
   
   try {
     await sql`ALTER TABLE hero_slides ADD COLUMN IF NOT EXISTS cta_link TEXT DEFAULT ''`;
@@ -339,6 +340,44 @@ app.get('/api/company-info', async (req, res) => {
     const info = await sql`SELECT * FROM company_info LIMIT 1`;
     if (info.length === 0) return res.status(404).json({ message: 'Company info not found' });
     res.json(info[0]);
+  } catch (error) {
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
+// Mega menu image overrides (key -> image). Keys look like "product:<id>" or "company:<id>".
+app.get('/api/mega-menu-images', async (req, res) => {
+  try {
+    await ensureTablesExist();
+    const rows = await sql`SELECT key, image FROM mega_menu_images`;
+    const map: Record<string, string> = {};
+    for (const row of rows) map[row.key] = row.image;
+    res.json(map);
+  } catch (error) {
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
+app.put('/api/mega-menu-images/:key', authMiddleware, adminOnly, async (req: AuthRequest, res) => {
+  try {
+    await ensureTablesExist();
+    const { image } = req.body;
+    if (!image || typeof image !== 'string') return res.status(400).json({ message: 'Image is required' });
+    const result = await sql`
+      INSERT INTO mega_menu_images (key, image) VALUES (${req.params.key}, ${image})
+      ON CONFLICT (key) DO UPDATE SET image = EXCLUDED.image
+      RETURNING key, image
+    `;
+    res.json(result[0]);
+  } catch (error: any) {
+    res.status(500).json({ message: 'Server error', error: error.message });
+  }
+});
+
+app.delete('/api/mega-menu-images/:key', authMiddleware, adminOnly, async (req: AuthRequest, res) => {
+  try {
+    await sql`DELETE FROM mega_menu_images WHERE key = ${req.params.key}`;
+    res.status(204).send();
   } catch (error) {
     res.status(500).json({ message: 'Server error' });
   }

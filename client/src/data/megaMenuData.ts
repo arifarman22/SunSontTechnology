@@ -198,3 +198,52 @@ export const productCategories: Category[] = [
     ]
   }
 ];
+
+// Company mega menu cards
+export interface CompanyLinkItem {
+  id: string;
+  name: string;
+  description: string;
+  icon: string;
+  link: string;
+  image: string;
+}
+
+export const companyLinks: CompanyLinkItem[] = [
+  {
+    id: "about",
+    name: "About Us",
+    description: "The company enhances comprehensive competitiveness through continuous technological innovation and new product R&D. Our encryption keyboard based on cryptography has been widely used worldwide.",
+    icon: "Users",
+    link: "/about",
+    image: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=400&h=300&fit=crop"
+  },
+  {
+    id: "leadership",
+    name: "Leadership",
+    description: "Flat management solves disadvantages of hierarchical structures, accelerates information flow, and improves decision-making efficiency.",
+    icon: "Target",
+    link: "/about",
+    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=300&fit=crop"
+  },
+  {
+    id: "history",
+    name: "History",
+    description: "From 2003 to 2008, established in High-tech Software Park, Shenzhen. Starting from financial encryption, we entered banking self-service and became a strategic partner of ICBC.",
+    icon: "Award",
+    link: "/about",
+    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=400&h=300&fit=crop"
+  },
+  {
+    id: "culture",
+    name: "Culture",
+    description: "Corporate Culture: New Sunson Chinese Dream. Our growth is as prosperous as the sun—enthusiasm like a flame, and independent innovation like the sun, producing light and heat by itself.",
+    icon: "Briefcase",
+    link: "/about",
+    image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=400&h=300&fit=crop"
+  }
+];
+
+// Keys used to store admin image overrides
+export const productImageKey = (productId: string) => `product:${productId}`;
+export const companyImageKey = (itemId: string) => `company:${itemId}`;

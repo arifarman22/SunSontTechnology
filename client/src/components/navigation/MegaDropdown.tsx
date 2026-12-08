@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link } from "wouter";
 import { Building2, Heart, Shield, ShoppingCart, CreditCard, Train, Grid3x3, ArrowRight } from "lucide-react";
-import { productCategories, type Category, type ProductItem } from "@/data/megaMenuData";
+import { productCategories, productImageKey, type Category } from "@/data/megaMenuData";
+import { useMegaMenuImages } from "@/hooks/useMegaMenuImages";
 
 const iconMap: Record<string, any> = {
   Building2,
@@ -20,6 +21,7 @@ interface MegaDropdownProps {
 
 export default function MegaDropdown({ isOpen, onClose }: MegaDropdownProps) {
   const [activeCategory, setActiveCategory] = useState<Category>(productCategories[0]);
+  const imageOverrides = useMegaMenuImages();
 
   if (!isOpen) return null;
 
@@ -96,7 +98,7 @@ export default function MegaDropdown({ isOpen, onClose }: MegaDropdownProps) {
                       {/* Product Image */}
                       <div className="relative h-40 overflow-hidden bg-gray-100">
                         <img
-                          src={product.image}
+                          src={imageOverrides[productImageKey(product.id)] || product.image}
                           alt={product.name}
                           className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                           loading="lazy"
